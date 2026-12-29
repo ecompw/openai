@@ -1,0 +1,9 @@
+{
+  "name": "OpenAI Auto Post",
+  "version": "2.0.33",
+  "homepage": "https://github.com/ecompw/openai",
+  "download_url": "https://github.com/ecompw/openai/archive/refs/heads/main.zip",
+  "sections": {
+    "changelog": "Проверка обновлений без GitHub API"
+  }
+}

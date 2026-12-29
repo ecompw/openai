@@ -3,7 +3,7 @@
  Plugin Name: OpenAI Auto Post
  Plugin URI: https://github.com/ecompw/openai
  Description: Automatically generates and publishes posts using OpenAI.
- Version: 2.0.32
+ Version: 2.0.33
  Author: Maksim Safianov
  License: GPL 3.0
  Text Domain: openai-auto-post
@@ -21,10 +21,14 @@ if (is_admin() && is_readable($checker_file)) {
     $puc_class = 'YahnisElsts\\PluginUpdateChecker\\v5\\PucFactory';
     if (class_exists($puc_class)) {
         try {
-            $checker = call_user_func([$puc_class, 'buildUpdateChecker'], 'https://github.com/ecompw/openai', __FILE__, 'openai');
-            if ($checker && method_exists($checker, 'setBranch')) {
-                $checker->setBranch('main');
-            }
+            // JSON вместо GitHub API: у API лимит 60 запросов/час на IP.
+            // При релизе поднимать версию и здесь в заголовке, и в update.json.
+            call_user_func(
+                [$puc_class, 'buildUpdateChecker'],
+                'https://raw.githubusercontent.com/ecompw/openai/main/update.json',
+                __FILE__,
+                'openai'
+            );
         } catch (Throwable $e) {
             error_log('OpenAI Auto Post: Update checker failed to initialize: ' . $e->getMessage());
         }
